@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Simulation</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* height: 100vh; */
+            display: flex;
+            justify-content: center;
+        }
+
+        .main {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 5px wheat;
+            text-align: center;
+        }
+
+        .main p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: black;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: blue;
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 50px;
+
+        }
+
+        button:hover {
+            background-color: rgb(148, 148, 214);
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <p>ATM Simulation</p>
+        <button onclick=simATM()" type="button">Check my Console</button>
+    </div>
+
+    <script>
+        function simATM(balance, action, amount){
+            bal = 10000;
+
+            if (action === "withdraw"){
+                if (amount > bal){
+                    return `This amount N${amount} is not allowed. Highest withdrawal limit is N${bal} `
+                } else if (amount > balance) {
+                    return `Is not available fund in your bank! This is your balance N${balance}`;
+                } else {
+                    balance -= amount;
+                    return `You withdraw of N${amount} is successful, your new balance is N${balance}`;
+                }
+            } else if(action === "deposit"){
+                balance += amount; // Add amount to balance and return new balance
+
+
+            } else{
+                return `Aaah! Cusotmer sorry, you can use WITHDRA | DEPOSIT now.`
+            }
+
+
+        }
+
+        console.log(simATM(52147, "withdraw", 10000))
+        console.log(simATM(15000, "withdraw", 9000))
+        console.log(simATM(5000, "withdraw", 10000))
+        console.log(simATM(6172, "withdraw", 200.5))
+        console.log(simATM(61782, "withdraw", 500.8))
+        console.log(simATM(145823, "withdraw", 6874))
+        console.log(simATM(1364, "withdraw", 10000))
+        console.log(simATM(100, "withdraw", 20))
+        console.log(simATM(50, "withdraw", 10))
+        console.log(simATM(2, "withdraw", 1))
+
+    </script>
+
+</body>
+
+</html>
